@@ -82,6 +82,8 @@ section.block > h2 { font-size: 24px; font-weight: 600; color: var(--navy); marg
 .logos button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .logos img { display: block; width: 56px; height: 56px; object-fit: contain; }
 .logo-panel { margin-top: 14px; min-height: 5.2em; }
+h3.with-logo { display: flex; align-items: center; gap: 12px; }
+h3.with-logo img { width: 40px; height: 40px; object-fit: contain; }
 .logo-panel .t { font-weight: 600; }
 .logo-panel .ref { margin-top: 10px; font-size: 16px; }
 
@@ -288,25 +290,25 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 40px; font-size:
 
     <div class="stack" style="margin-top:28px">
       <article class="item">
-        <h3>napariTFM</h3>
+        <h3 class="with-logo"><img src="media/logos/naparitfm.svg" alt="" width="40" height="40">napariTFM</h3>
         <p class="meta"><span class="current">Published</span> · open source</p>
         <p class="text">A napari plugin for traction force microscopy and monolayer stress microscopy. It covers the complete analysis, from bead displacements to traction forces and internal stresses, for single cells and monolayers, on single images or time series.</p>
         <p class="ref">A. Ruppel et al., <i>PLOS Computational Biology</i> 22, e1014045 (2026) · <a href="https://doi.org/10.1371/journal.pcbi.1014045">Paper</a> · <a href="https://github.com/ArturRuppel/napariTFM">Code</a> · <a href="https://zenodo.org/records/18390989">Test data</a></p>
       </article>
       <article class="item">
-        <h3>ITASC</h3>
+        <h3 class="with-logo"><img src="media/logos/itasc.svg" alt="" width="40" height="40">ITASC</h3>
         <p class="meta">Ready to use · open source</p>
         <p class="text">A napari plugin that segments and tracks cells in dense, highly motile monolayers, where automatic methods break down. It combines <a href="https://github.com/MouseLand/cellpose">Cellpose</a> and <a href="https://github.com/royerlab/ultrack">Ultrack</a> with interactive correction adapted from <a href="https://github.com/Image-Analysis-Hub/Epicure">EpiCure</a>, and gives every cell and its nucleus one identity that holds across the whole recording.</p>
         <p class="ref"><a href="https://arturruppel.github.io/ITASC/">Documentation</a> · <a href="https://github.com/ArturRuppel/ITASC">Code</a></p>
       </article>
       <article class="item">
-        <h3>Iris</h3>
+        <h3 class="with-logo"><img src="media/logos/iris.svg" alt="" width="40" height="40">Iris</h3>
         <p class="meta">Ready to use · open source</p>
         <p class="text">Publication figures and statistics in the browser, with nothing to install; the data stays on your computer. The data table, the figure and the statistical test come from a single specification, so the plot and the test cannot disagree. Each analysis is saved as one file that can be edited by hand or generated from code.</p>
         <p class="ref"><a href="https://arturruppel.github.io/Iris/?example=iris-species-comparison">Open Iris</a> · <a href="https://github.com/ArturRuppel/Iris">Code</a></p>
       </article>
       <article class="item">
-        <h3>Calliope</h3>
+        <h3 class="with-logo"><img src="media/logos/calliope.svg" alt="" width="40" height="40">Calliope</h3>
         <p class="meta">Ready to use · open source</p>
         <p class="text">A slide editor and presenter in the browser, with nothing to install; the decks stay in your browser. Slides are drawn as vector graphics, on a tablet with a pencil if wanted, presented with embedded movies, and exported as a standalone web page or PDF.</p>
         <p class="ref"><a href="https://arturruppel.github.io/Calliope/">Open Calliope</a> · <a href="https://github.com/ArturRuppel/Calliope">Code</a></p>
