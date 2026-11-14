@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quijote">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Don Quijote fácil</title>
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #24262b; --muted: #6b6e76; --line: #e2e0da; --fill: #f1efe9;
+  --teal: #0e7c7b; --navy: #1f3f7a; --sheet: #ffffff;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --size: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16171a; --fg: #e4e2dd; --muted: #9a9ca3; --line: #34363c; --fill: #222429; --teal: #4fb3b1; --navy: #8fb0e8; --sheet: #222429; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.5; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.status-band { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 20; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; padding: 10px max(16px, env(safe-area-inset-left)); min-height: 52px; }
+.bar .title { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar button { padding: 6px 10px; border-radius: 8px; color: var(--teal); font-weight: 600; }
+.bar button:active { background: var(--fill); }
+main { max-width: 40em; margin: 0 auto; padding: 24px 20px calc(80px + env(safe-area-inset-bottom)); }
+h1 { font-family: var(--serif); font-size: 34px; line-height: 1.15; font-weight: 600; }
+.lead { color: var(--muted); margin: 8px 0 20px; }
+.continue { display: block; width: 100%; margin: 24px 0 8px; padding: 14px 16px; border-radius: 12px; background: var(--teal); color: #fff; text-align: left; font-weight: 600; }
+.continue small { display: block; font-weight: 400; opacity: 0.85; }
+.vol { border-top: 1px solid var(--line); padding: 18px 0; }
+.vol summary { list-style: none; cursor: pointer; }
+.vol summary::-webkit-details-marker { display: none; }
+.vol h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; }
+.vol .desc { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.vol .count { color: var(--teal); font-size: 14px; margin-top: 6px; font-weight: 600; }
+.chapters { margin-top: 12px; display: grid; gap: 2px; }
+.chapters a { display: flex; gap: 10px; padding: 10px 8px; border-radius: 8px; color: var(--fg); text-decoration: none; }
+.chapters a:active { background: var(--fill); }
+.chapters .tick { width: 1.2em; color: var(--teal); flex: none; }
+.chapters .sub { color: var(--muted); }
+.note { color: var(--muted); font-size: 14px; margin-top: 28px; }
+/* Reader */
+.kicker { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.text { font-family: var(--serif); font-size: var(--size); line-height: 1.6; }
+.text h1 { margin: 4px 0 8px; }
+.text h2 { font-size: 1.1em; font-weight: 600; margin: 1.6em 0 0.5em; font-family: var(--sans); color: var(--navy); }
+.text p { margin: 0 0 0.9em; }
+.w { cursor: pointer; border-radius: 3px; -webkit-tap-highlight-color: transparent; }
+.w.g { text-decoration: underline dotted var(--teal); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.w.on { background: color-mix(in srgb, var(--teal) 22%, transparent); }
+.nav { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
+.nav button { flex: 1 1 140px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); font-weight: 600; }
+.nav .done { background: var(--teal); color: #fff; border-color: var(--teal); flex-basis: 100%; }
+.nav .done.is { background: none; color: var(--teal); }
+.nav button:disabled { opacity: 0.35; }
+/* Word sheet */
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--sheet); border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.12); border-radius: 16px 16px 0 0; padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+  max-width: 40em; margin: 0 auto; transform: translateY(110%); visibility: hidden; transition: transform 0.2s ease, visibility 0.2s; max-height: 60vh; overflow: auto; }
+.sheet.open { transform: none; visibility: visible; }
+body.sheet-open main { padding-bottom: 62vh; }
+.sheet .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sheet .word { font-family: var(--serif); font-size: 26px; font-weight: 600; }
+.sheet .lemma { color: var(--muted); }
+.sheet .meta { color: var(--muted); font-size: 14px; font-style: italic; margin-top: 2px; }
+.sheet .gloss { margin-top: 10px; font-size: 18px; }
+.sheet .en { margin-top: 4px; color: var(--muted); }
+.sheet .ex { margin-top: 10px; font-family: var(--serif); font-style: italic; }
+.sheet .links { margin-top: 14px; display: flex; gap: 16px; font-size: 14px; align-items: center; }
+.sheet .links a { color: var(--navy); }
+.sheet .x { position: absolute; top: 10px; right: 12px; font-size: 22px; color: var(--muted); padding: 4px 10px; }
+.sheet .say { color: var(--teal); font-weight: 600; }
+.offline { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="status-band"></div>
+<header class="bar">
+  <button id="back" hidden aria-label="Volver al índice">‹ Índice</button>
+  <span class="title" id="bartitle"></span>
+  <button id="smaller" hidden aria-label="Letra más pequeña">A−</button>
+  <button id="bigger" hidden aria-label="Letra más grande">A+</button>
+</header>
+<main id="main"></main>
+<div class="sheet" id="sheet" role="dialog" aria-live="polite"></div>
+<script>
+"use strict";
+const VOLUMES = [{"title": "Don Quijote fácil 1", "description": "Primera parte, capítulos 1 a 10: el hidalgo se vuelve loco, lo nombran caballero en la venta, el cura y el barbero queman sus libros, sale con Sancho Panza, ataca los molinos de viento y lucha con el vizcaíno.", "chapters": ["Capítulo 1", "Capítulo 2", "Capítulo 3", "Capítulo 4", "Capítulo 5", "Capítulo 6", "Capítulo 7", "Capítulo 8", "Capítulo 9", "Capítulo 10"], "subtitles": ["Quién era Don Quijote", "La primera salida", "Un favor de rodillas", "Unos gritos en el bosque", "Un vecino en el camino", "La biblioteca", "El cuarto desaparecido", "Los molinos de viento", "La historia perdida", "No hay ínsula todavía"], "file": "v1-6caad21b.json"}, {"title": "Don Quijote fácil 2", "description": "Primera parte, capítulos 11 a 20: los cabreros y la pastora Marcela, la paliza de los arrieros, la noche en la venta con Maritornes, el bálsamo de Fierabrás, Sancho manteado, la batalla de las ovejas, el Caballero de la Triste Figura y los batanes.", "chapters": ["Capítulo 11", "Capítulo 12", "Capítulo 13", "Capítulo 14", "Capítulo 15", "Capítulo 16", "Capítulo 17", "Capítulo 18", "Capítulo 19", "Capítulo 20"], "subtitles": ["La cena con los cabreros", "La muerte de Grisóstomo", "Camino del entierro", "La canción desesperada", "Rocinante se enamora", "Maritornes", "El castillo encantado", "¿Fantasmas o personas?", "Luces en la noche", "Un ruido terrible"], "file": "v2-6608d87e.json"}, {"title": "Don Quijote fácil 3", "description": "Primera parte, capítulos 21 a 30: el yelmo de Mambrino, los galeotes, la penitencia de don Quijote en Sierra Morena, las historias de Cardenio y Dorotea y la princesa Micomicona.", "chapters": ["Capítulo 21", "Capítulo 22", "Capítulo 23", "Capítulo 24", "Capítulo 25", "Capítulo 26", "Capítulo 27", "Capítulo 28", "Capítulo 29", "Capítulo 30"], "subtitles": ["El yelmo de Mambrino", "La cadena de galeotes", "Huida a Sierra Morena", "Una condición", "La penitencia de Amadís", "¿Roldán o Amadís?", "El cura, vestido de doncella", "El joven del arroyo", "Cardenio y Dorotea", "La historia de Micomicona"], "file": "v3-7a4c3e56.json"}, {"title": "Don Quijote fácil 4", "description": "Primera parte, capítulos 31 a 40: el encuentro con Andrés, la novela del curioso impertinente, la batalla con los cueros de vino, el reencuentro de Cardenio, Luscinda, Dorotea y don Fernando, el discurso de las armas y las letras y la historia del cautivo.", "chapters": ["Capítulo 31", "Capítulo 32", "Capítulo 33", "Capítulo 34", "Capítulo 35", "Capítulo 36", "Capítulo 37", "Capítulo 38", "Capítulo 39", "Capítulo 40"], "subtitles": ["Dulcinea y el trigo", "Otra vez en la venta", "Los dos amigos", "La carta de Camila", "La batalla con los cueros de vino", "Los viajeros del antifaz", "Sancho, el único triste", "La pobreza del soldado", "Iglesia, mar o casa real", "Dos sonetos y un amo nuevo"], "file": "v4-8f7d7197.json"}, {"title": "Don Quijote fácil 5", "description": "Primera parte, capítulos 41 a 52: el final de la historia del cautivo, el oidor y los amores de doña Clara y don Luis, la pelea por la bacía y la albarda, don Quijote enjaulado, el canónigo de Toledo, la historia de Leandra y la vuelta a casa.", "chapters": ["Capítulo 41", "Capítulo 42", "Capítulo 43", "Capítulo 44", "Capítulo 45", "Capítulo 46", "Capítulo 47", "Capítulo 48", "Capítulo 49", "Capítulo 50", "Capítulo 51", "Capítulo 52"], "subtitles": ["La barca y el jardín", "Llega un oidor", "El mozo de mulas que cantaba", "Buscan a don Luis", "Los votos secretos", "Paz en la venta", "Un encantamiento muy lento", "El libro que el canónigo no terminó", "La prueba de Sancho", "El Caballero del Lago", "La hermosa Leandra", "La pelea con el cabrero"], "file": "v5-5a387dfb.json"}, {"title": "Don Quijote fácil 6", "description": "Segunda parte, capítulos 1 a 10: la visita del cura y el barbero, el bachiller Sansón Carrasco y la historia impresa de don Quijote, Sancho y Teresa Panza, la tercera salida, la noche en El Toboso y el encantamiento de Dulcinea.", "chapters": ["Capítulo 1", "Capítulo 2", "Capítulo 3", "Capítulo 4", "Capítulo 5", "Capítulo 6", "Capítulo 7", "Capítulo 8", "Capítulo 9", "Capítulo 10"], "subtitles": ["Una visita al enfermo", "Sancho quiere entrar", "El bachiller Sansón Carrasco", "Cómo robaron el rucio", "Sancho llega contento", "Las quejas del ama", "Seiscientos huevos", "Camino del Toboso", "Medianoche en El Toboso", "El mensajero"], "file": "v6-aa132bac.json"}];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("quijote:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("quijote:" + k, JSON.stringify(v)); } catch {} },
+};
+const cache = {};
+async function volume(v) {
+  if (!cache[v]) cache[v] = fetch(VOLUMES[v - 1].file).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  try { return await cache[v]; } catch (e) { delete cache[v]; throw e; }
+}
+const done = () => new Set(store.get("done", []));
+const key = (v, c) => v + "/" + c;
+
+function setSize(px) {
+  px = Math.max(16, Math.min(30, px));
+  document.documentElement.style.setProperty("--size", px + "px");
+  store.set("size", px);
+}
+setSize(store.get("size", 20));
+$("#smaller").onclick = () => setSize(store.get("size", 20) - 2);
+$("#bigger").onclick = () => setSize(store.get("size", 20) + 2);
+$("#back").onclick = () => { location.hash = ""; };
+
+function home() {
+  closeSheet();
+  document.title = "Don Quijote fácil";
+  $("#bartitle").textContent = "Don Quijote fácil";
+  for (const id of ["#back", "#smaller", "#bigger"]) $(id).hidden = true;
+  const read = done(), last = store.get("last", null);
+  let html = `<h1>Don Quijote fácil</h1><p class="lead">La historia de Miguel de Cervantes, contada en español fácil. Toca una palabra para ver qué significa.</p>`;
+  if (last && VOLUMES[last.v - 1]?.chapters[last.c - 1]) {
+    const vol = VOLUMES[last.v - 1];
+    html += `<button class="continue" data-go="${last.v}/${last.c}">Seguir leyendo<small>${esc(vol.title)} · ${esc(vol.chapters[last.c - 1])}</small></button>`;
+  }
+  VOLUMES.forEach((vol, i) => {
+    const v = i + 1, n = vol.chapters.filter((_, j) => read.has(key(v, j + 1))).length;
+    const openIt = last ? last.v === v : v === 1;
+    html += `<details class="vol"${openIt ? " open" : ""}><summary><h2>${esc(vol.title)}</h2><p class="desc">${esc(vol.description)}</p>
+      <p class="count">${n ? `${n} de ${vol.chapters.length} capítulos leídos` : `${vol.chapters.length} capítulos`}</p></summary><div class="chapters">` +
+      vol.chapters.map((name, j) => `<a href="#${v}/${j + 1}"><span class="tick">${read.has(key(v, j + 1)) ? "✓" : ""}</span><span>${esc(name)}${vol.subtitles[j] ? ` <span class="sub">· ${esc(vol.subtitles[j])}</span>` : ""}</span></a>`).join("") +
+      `</div></details>`;
+  });
+  html += `<p class="note" id="offline-note"></p>`;
+  $("#main").innerHTML = html;
+  $("#main").querySelector(".continue")?.addEventListener("click", (e) => { location.hash = e.currentTarget.dataset.go; });
+  offlineNote();
+}
+
+const WORD = /(\p{L}+)/u;
+function words(text, glossary) {
+  return text.split(WORD).map((s, i) => {
+    if (!(i % 2)) return esc(s);
+    const g = glossary[s.toLowerCase()];
+    return g ? `<span class="w${g.gloss ? " g" : ""}">${esc(s)}</span>` : esc(s);
+  }).join("");
+}
+
+async function chapter(v, c) {
+  closeSheet();
+  const vol = VOLUMES[v - 1];
+  if (!vol || !vol.chapters[c - 1]) return (location.hash = "");
+  for (const id of ["#back", "#smaller", "#bigger"]) $(id).hidden = false;
+  $("#bartitle").textContent = vol.title;
+  $("#main").innerHTML = `<p class="kicker">${esc(vol.title)}</p><p class="lead">Cargando…</p>`;
+  let data;
+  try { data = await volume(v); } catch {
+    $("#main").innerHTML = `<p class="kicker">${esc(vol.title)}</p><p class="lead">No se pudo cargar este volumen. Sin conexión, solo se pueden abrir los volúmenes ya guardados.</p>`;
+    return;
+  }
+  const ch = data.chapters[c - 1];
+  document.title = `${ch.name} · ${vol.title}`;
+  const isDone = done().has(key(v, c));
+  let html = `<article class="text"><p class="kicker">${esc(vol.title)}</p><h1>${esc(ch.name)}</h1>`;
+  for (const p of ch.parts) {
+    if (p.title) html += `<h2>${esc(p.title)}</h2>`;
+    for (const para of p.paragraphs) html += `<p>${words(para, data.glossary)}</p>`;
+  }
+  const prev = c > 1 ? [v, c - 1] : v > 1 ? [v - 1, VOLUMES[v - 2].chapters.length] : null;
+  const next = c < vol.chapters.length ? [v, c + 1] : v < VOLUMES.length ? [v + 1, 1] : null;
+  html += `</article><div class="nav">
+    <button class="done${isDone ? " is" : ""}" id="done">${isDone ? "✓ Capítulo leído" : "Marcar como leído"}</button>
+    <button id="prev"${prev ? "" : " disabled"}>‹ Anterior</button>
+    <button id="next"${next ? "" : " disabled"}>Siguiente ›</button></div>`;
+  $("#main").innerHTML = html;
+  store.set("last", { v, c });
+  $("#prev").onclick = () => prev && (location.hash = prev.join("/"));
+  $("#next").onclick = () => next && (location.hash = next.join("/"));
+  $("#done").onclick = () => {
+    const s = done(), k = key(v, c);
+    if (s.has(k)) s.delete(k); else s.add(k);
+    store.set("done", [...s]);
+    const b = $("#done"), now = s.has(k);
+    b.classList.toggle("is", now);
+    b.textContent = now ? "✓ Capítulo leído" : "Marcar como leído";
+    if (now && next) location.hash = next.join("/");
+  };
+  $("#main").querySelector(".text").onclick = (e) => {
+    const w = e.target.closest(".w");
+    if (w) openSheet(w, data.glossary[w.textContent.toLowerCase()]);
+  };
+  // Volumes not yet in memory: fetch the next one ahead, so it is kept for offline reading too.
+  if (next && next[0] !== v) volume(next[0]).catch(() => {});
+}
+
+function voice() {
+  const all = speechSynthesis.getVoices().filter((x) => /^es\b/i.test(x.lang));
+  return all.find((x) => x.lang === "es-ES") || all[0];
+}
+function say(text) {
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(text), vo = voice();
+  u.lang = vo?.lang || "es-ES"; if (vo) u.voice = vo; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+let picked = null;
+function openSheet(el, g) {
+  picked?.classList.remove("on");
+  picked = el; el.classList.add("on");
+  const meta = [g.pos, g.form].filter(Boolean).join(" · ");
+  const lemma = g.lemma && g.lemma.toLowerCase() !== el.textContent.toLowerCase() ? g.lemma : "";
+  const look = lemma || el.textContent.toLowerCase();
+  $("#sheet").innerHTML = `<button class="x" aria-label="Cerrar">×</button>
+    <div class="head"><span class="word">${esc(el.textContent)}</span>${lemma ? `<span class="lemma">de <i>${esc(lemma)}</i></span>` : ""}</div>
+    ${meta ? `<p class="meta">${esc(meta)}</p>` : ""}
+    ${g.gloss ? `<p class="gloss">${esc(g.gloss)}</p>` : ""}
+    ${g.en ? `<p class="en" lang="en">${esc(g.en)}</p>` : ""}
+    ${g.example ? `<p class="ex">${esc(g.example)}</p>` : ""}
+    <div class="links">${"speechSynthesis" in window ? `<button class="say">▶ Escuchar</button>` : ""}
+      <a href="https://www.wordreference.com/es/en/translation.asp?spen=${encodeURIComponent(look)}" target="_blank" rel="noopener">WordReference</a>
+      <a href="https://dle.rae.es/${encodeURIComponent(look)}" target="_blank" rel="noopener">RAE</a></div>`;
+  $("#sheet").classList.add("open");
+  document.body.classList.add("sheet-open");
+  $("#sheet .x").onclick = closeSheet;
+  $("#sheet .say")?.addEventListener("click", () => say(el.textContent));
+}
+function closeSheet() {
+  picked?.classList.remove("on"); picked = null;
+  $("#sheet").classList.remove("open");
+  document.body.classList.remove("sheet-open");
+}
+document.addEventListener("keydown", (e) => e.key === "Escape" && closeSheet());
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".sheet") && !e.target.closest(".w")) closeSheet();
+});
+
+function route() {
+  const m = location.hash.match(/^#(\d+)\/(\d+)$/);
+  if (m) chapter(+m[1], +m[2]); else home();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+// Offline: the service worker keeps the page and every volume on the device.
+async function offlineNote() {
+  const el = $("#offline-note");
+  if (!el || !("caches" in window)) return;
+  const c = await caches.open("quijote-c91213d8d2").catch(() => null);
+  if (!c) return;
+  const hits = (await Promise.all(VOLUMES.map((v) => c.match(new URL(v.file, location.href).href)))).filter(Boolean).length;
+  if ($("#offline-note") !== el) return;
+  el.textContent = hits === VOLUMES.length
+    ? "Todos los volúmenes están guardados en este dispositivo: se pueden leer sin conexión."
+    : `Guardando para leer sin conexión… (${hits} de ${VOLUMES.length} volúmenes)`;
+  if (hits < VOLUMES.length) setTimeout(offlineNote, 2000);
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
